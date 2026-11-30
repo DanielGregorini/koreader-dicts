@@ -23,7 +23,8 @@ ISO_639_3 = {
     "ru": "rus", "pl": "pol", "cs": "ces", "nl": "nld", "el": "ell", "fi": "fin",
     "ja": "jpn", "ko": "kor", "zh": "zho", "ar": "ara", "id": "ind",
     "hi": "hin", "hu": "hun", "uk": "ukr", "fa": "fas", "tr": "tur", "la": "lat",
-    "ro": "ron", "ca": "cat",
+    "ro": "ron", "ca": "cat", "sv": "swe", "vi": "vie",
+    "gl": "glg",
 }
 LANGUAGE_NAMES = {
     "en": "English", "pt": "Portuguese", "es": "Spanish", "it": "Italian",
@@ -32,6 +33,8 @@ LANGUAGE_NAMES = {
     "zh": "Chinese", "ar": "Arabic", "id": "Indonesian", "hi": "Hindi",
     "hu": "Hungarian", "uk": "Ukrainian", "fa": "Persian", "tr": "Turkish",
     "la": "Latin", "ro": "Romanian", "ca": "Catalan",
+    "sv": "Swedish", "vi": "Vietnamese",
+    "gl": "Galician",
 }
 # KOReader shows the licence as free text; these are the spellings its list uses.
 LICENCE_LABELS = {

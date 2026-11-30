@@ -1794,6 +1794,104 @@
       "tier": 1
     },
     {
+      "archive_bytes": 11556272,
+      "basename": "en-gl",
+      "built": true,
+      "description": "English to Galician, built by pivoting Princeton WordNet 3.0 through the Galician wordnet and enriching with the English Wiktionary. Includes an inflection index.",
+      "metrics": {
+        "bundle_license": "CC-BY-SA-4.0",
+        "coverage": [
+          {
+            "cutoff": 1000,
+            "form_hits": 95,
+            "headword_hits": 875,
+            "hits": 970,
+            "percent": 97.0,
+            "sampled": 1000
+          },
+          {
+            "cutoff": 5000,
+            "form_hits": 783,
+            "headword_hits": 3987,
+            "hits": 4770,
+            "percent": 95.4,
+            "sampled": 5000
+          },
+          {
+            "cutoff": 10000,
+            "form_hits": 1891,
+            "headword_hits": 7357,
+            "hits": 9248,
+            "percent": 92.48,
+            "sampled": 10000
+          },
+          {
+            "cutoff": 50000,
+            "form_hits": 10894,
+            "headword_hits": 26438,
+            "hits": 37332,
+            "percent": 74.66,
+            "sampled": 50000
+          }
+        ],
+        "entries": 152949,
+        "entries_gloss_only": 105013,
+        "entries_with_example": 34201,
+        "entries_with_forms": 151746,
+        "entries_with_pronunciation": 14719,
+        "entries_with_translation": 47936,
+        "frequency_list": "OpenSubtitles 2018 English top 50k (hermitdave/FrequencyWords)",
+        "generated_at": "2026-11-30T17:20:35+00:00",
+        "inflected_forms": 318730,
+        "licenses": [
+          "CC-BY-3.0",
+          "CC-BY-SA-4.0",
+          "WordNet-3.0"
+        ],
+        "mean_definition_chars": 63.1,
+        "mean_forms_per_entry": 2.13,
+        "mean_translations_per_entry": 0.64,
+        "median_definition_chars": 52.0,
+        "pair": "en-gl",
+        "percent_entries_with_example": 22.36,
+        "percent_entries_with_forms": 99.21,
+        "percent_entries_with_translation": 31.34,
+        "senses": 233053,
+        "senses_gloss_only": 168542,
+        "senses_with_translation": 64511,
+        "source_lang": "en",
+        "sources": [
+          {
+            "credit": "Galician wordnet (Galnet), via Open Multilingual Wordnet 1.4",
+            "id": "omw-gl",
+            "kind": "omw-lmf",
+            "license": "CC-BY-3.0",
+            "url": "https://github.com/omwn/omw-data/releases/download/v1.4/omw-1.4.tar.xz"
+          },
+          {
+            "credit": "Princeton University WordNet 3.0",
+            "id": "pwn30",
+            "kind": "wordnet",
+            "license": "WordNet-3.0",
+            "url": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz"
+          },
+          {
+            "credit": "English Wiktionary via kaikki.org (wiktextract)",
+            "id": "wikt-en-gl",
+            "kind": "kaikki",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+          }
+        ],
+        "target_lang": "gl"
+      },
+      "name": "English to Galician",
+      "pair": "en-gl",
+      "source_lang": "en",
+      "target_lang": "gl",
+      "tier": 1
+    },
+    {
       "archive_bytes": 1752207,
       "basename": "en-hi",
       "built": true,
@@ -2927,6 +3025,95 @@
       "tier": 2
     },
     {
+      "archive_bytes": 3924939,
+      "basename": "en-sv",
+      "built": true,
+      "description": "English to Swedish, built from the English Wiktionary's translation tables. Includes an inflection index.",
+      "metrics": {
+        "bundle_license": "CC-BY-SA-4.0",
+        "coverage": [
+          {
+            "cutoff": 1000,
+            "form_hits": 158,
+            "headword_hits": 824,
+            "hits": 982,
+            "percent": 98.2,
+            "sampled": 1000
+          },
+          {
+            "cutoff": 5000,
+            "form_hits": 1222,
+            "headword_hits": 3394,
+            "hits": 4616,
+            "percent": 92.32,
+            "sampled": 5000
+          },
+          {
+            "cutoff": 10000,
+            "form_hits": 2740,
+            "headword_hits": 5871,
+            "hits": 8611,
+            "percent": 86.11,
+            "sampled": 10000
+          },
+          {
+            "cutoff": 50000,
+            "form_hits": 12806,
+            "headword_hits": 16347,
+            "hits": 29153,
+            "percent": 58.31,
+            "sampled": 50000
+          }
+        ],
+        "entries": 41633,
+        "entries_gloss_only": 0,
+        "entries_with_example": 0,
+        "entries_with_forms": 39622,
+        "entries_with_pronunciation": 24448,
+        "entries_with_translation": 41633,
+        "frequency_list": "OpenSubtitles 2018 English top 50k (hermitdave/FrequencyWords)",
+        "generated_at": "2026-11-30T17:10:24+00:00",
+        "inflected_forms": 126626,
+        "licenses": [
+          "CC-BY-SA-4.0"
+        ],
+        "mean_definition_chars": 78.7,
+        "mean_forms_per_entry": 3.13,
+        "mean_translations_per_entry": 1.79,
+        "median_definition_chars": 65.0,
+        "pair": "en-sv",
+        "percent_entries_with_example": 0.0,
+        "percent_entries_with_forms": 95.17,
+        "percent_entries_with_translation": 100.0,
+        "senses": 54373,
+        "senses_gloss_only": 0,
+        "senses_with_translation": 54373,
+        "source_lang": "en",
+        "sources": [
+          {
+            "credit": "Princeton University WordNet 3.0",
+            "id": "pwn30",
+            "kind": "wordnet",
+            "license": "WordNet-3.0",
+            "url": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz"
+          },
+          {
+            "credit": "English Wiktionary via kaikki.org (wiktextract)",
+            "id": "wikt-en-sv",
+            "kind": "kaikki",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+          }
+        ],
+        "target_lang": "sv"
+      },
+      "name": "English to Swedish",
+      "pair": "en-sv",
+      "source_lang": "en",
+      "target_lang": "sv",
+      "tier": 2
+    },
+    {
       "archive_bytes": 2563704,
       "basename": "en-tr",
       "built": true,
@@ -3102,6 +3289,95 @@
       "pair": "en-uk",
       "source_lang": "en",
       "target_lang": "uk",
+      "tier": 2
+    },
+    {
+      "archive_bytes": 1664262,
+      "basename": "en-vi",
+      "built": true,
+      "description": "English to Vietnamese, built from the English Wiktionary's translation tables. Includes an inflection index.",
+      "metrics": {
+        "bundle_license": "CC-BY-SA-4.0",
+        "coverage": [
+          {
+            "cutoff": 1000,
+            "form_hits": 199,
+            "headword_hits": 731,
+            "hits": 930,
+            "percent": 93.0,
+            "sampled": 1000
+          },
+          {
+            "cutoff": 5000,
+            "form_hits": 1360,
+            "headword_hits": 2692,
+            "hits": 4052,
+            "percent": 81.04,
+            "sampled": 5000
+          },
+          {
+            "cutoff": 10000,
+            "form_hits": 2838,
+            "headword_hits": 4294,
+            "hits": 7132,
+            "percent": 71.32,
+            "sampled": 10000
+          },
+          {
+            "cutoff": 50000,
+            "form_hits": 9754,
+            "headword_hits": 8531,
+            "hits": 18285,
+            "percent": 36.57,
+            "sampled": 50000
+          }
+        ],
+        "entries": 16700,
+        "entries_gloss_only": 0,
+        "entries_with_example": 0,
+        "entries_with_forms": 15704,
+        "entries_with_pronunciation": 11500,
+        "entries_with_translation": 16700,
+        "frequency_list": "OpenSubtitles 2018 English top 50k (hermitdave/FrequencyWords)",
+        "generated_at": "2026-11-30T17:10:23+00:00",
+        "inflected_forms": 56627,
+        "licenses": [
+          "CC-BY-SA-4.0"
+        ],
+        "mean_definition_chars": 88.3,
+        "mean_forms_per_entry": 3.51,
+        "mean_translations_per_entry": 1.69,
+        "median_definition_chars": 74.0,
+        "pair": "en-vi",
+        "percent_entries_with_example": 0.0,
+        "percent_entries_with_forms": 94.04,
+        "percent_entries_with_translation": 100.0,
+        "senses": 19435,
+        "senses_gloss_only": 0,
+        "senses_with_translation": 19435,
+        "source_lang": "en",
+        "sources": [
+          {
+            "credit": "Princeton University WordNet 3.0",
+            "id": "pwn30",
+            "kind": "wordnet",
+            "license": "WordNet-3.0",
+            "url": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz"
+          },
+          {
+            "credit": "English Wiktionary via kaikki.org (wiktextract)",
+            "id": "wikt-en-vi",
+            "kind": "kaikki",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+          }
+        ],
+        "target_lang": "vi"
+      },
+      "name": "English to Vietnamese",
+      "pair": "en-vi",
+      "source_lang": "en",
+      "target_lang": "vi",
       "tier": 2
     },
     {
@@ -4374,6 +4650,104 @@
       "source_lang": "fr",
       "target_lang": "pt",
       "tier": 2
+    },
+    {
+      "archive_bytes": 3180627,
+      "basename": "gl-en",
+      "built": true,
+      "description": "Galician to English, generated by inverting the WordNet pivot and enriched with the Galician section of the English Wiktionary. Includes an inflection index.",
+      "metrics": {
+        "bundle_license": "CC-BY-SA-4.0",
+        "coverage": [
+          {
+            "cutoff": 1000,
+            "form_hits": 301,
+            "headword_hits": 648,
+            "hits": 949,
+            "percent": 94.9,
+            "sampled": 1000
+          },
+          {
+            "cutoff": 5000,
+            "form_hits": 1692,
+            "headword_hits": 2436,
+            "hits": 4128,
+            "percent": 82.56,
+            "sampled": 5000
+          },
+          {
+            "cutoff": 10000,
+            "form_hits": 3444,
+            "headword_hits": 3955,
+            "hits": 7399,
+            "percent": 73.99,
+            "sampled": 10000
+          },
+          {
+            "cutoff": 50000,
+            "form_hits": 14138,
+            "headword_hits": 9253,
+            "hits": 23391,
+            "percent": 46.78,
+            "sampled": 50000
+          }
+        ],
+        "entries": 35232,
+        "entries_gloss_only": 3922,
+        "entries_with_example": 8641,
+        "entries_with_forms": 15372,
+        "entries_with_pronunciation": 10526,
+        "entries_with_translation": 31310,
+        "frequency_list": "OpenSubtitles 2018 Galician top 50k (hermitdave/FrequencyWords)",
+        "generated_at": "2026-11-30T17:19:42+00:00",
+        "inflected_forms": 214944,
+        "licenses": [
+          "CC-BY-3.0",
+          "CC-BY-SA-4.0",
+          "WordNet-3.0"
+        ],
+        "mean_definition_chars": 44.9,
+        "mean_forms_per_entry": 6.23,
+        "mean_translations_per_entry": 2.31,
+        "median_definition_chars": 35.0,
+        "pair": "gl-en",
+        "percent_entries_with_example": 24.53,
+        "percent_entries_with_forms": 43.63,
+        "percent_entries_with_translation": 88.87,
+        "senses": 55886,
+        "senses_gloss_only": 10453,
+        "senses_with_translation": 45433,
+        "source_lang": "gl",
+        "sources": [
+          {
+            "credit": "Galician wordnet (Galnet), via Open Multilingual Wordnet 1.4",
+            "id": "omw-gl",
+            "kind": "omw-lmf",
+            "license": "CC-BY-3.0",
+            "url": "https://github.com/omwn/omw-data/releases/download/v1.4/omw-1.4.tar.xz"
+          },
+          {
+            "credit": "Princeton University WordNet 3.0",
+            "id": "pwn30",
+            "kind": "wordnet",
+            "license": "WordNet-3.0",
+            "url": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz"
+          },
+          {
+            "credit": "English Wiktionary (Galician entries) via kaikki.org (wiktextract)",
+            "id": "wikt-gl-en",
+            "kind": "kaikki",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://kaikki.org/dictionary/Galician/kaikki.org-dictionary-Galician.jsonl.gz"
+          }
+        ],
+        "target_lang": "en"
+      },
+      "name": "Galician to English",
+      "pair": "gl-en",
+      "source_lang": "gl",
+      "target_lang": "en",
+      "tier": 4
     },
     {
       "archive_bytes": 1851768,
@@ -6634,6 +7008,104 @@
       "tier": 2
     },
     {
+      "archive_bytes": 4071612,
+      "basename": "sv-en",
+      "built": true,
+      "description": "Swedish to English, generated by inverting the WordNet pivot and enriched with the Swedish section of the English Wiktionary. Includes an inflection index.",
+      "metrics": {
+        "bundle_license": "CC-BY-SA-4.0",
+        "coverage": [
+          {
+            "cutoff": 1000,
+            "form_hits": 309,
+            "headword_hits": 678,
+            "hits": 987,
+            "percent": 98.7,
+            "sampled": 1000
+          },
+          {
+            "cutoff": 5000,
+            "form_hits": 1934,
+            "headword_hits": 2696,
+            "hits": 4630,
+            "percent": 92.6,
+            "sampled": 5000
+          },
+          {
+            "cutoff": 10000,
+            "form_hits": 4040,
+            "headword_hits": 4774,
+            "hits": 8814,
+            "percent": 88.14,
+            "sampled": 10000
+          },
+          {
+            "cutoff": 50000,
+            "form_hits": 19642,
+            "headword_hits": 16366,
+            "hits": 36008,
+            "percent": 72.02,
+            "sampled": 50000
+          }
+        ],
+        "entries": 58442,
+        "entries_gloss_only": 18851,
+        "entries_with_example": 13389,
+        "entries_with_forms": 52823,
+        "entries_with_pronunciation": 5194,
+        "entries_with_translation": 39591,
+        "frequency_list": "OpenSubtitles 2018 Swedish top 50k (hermitdave/FrequencyWords)",
+        "generated_at": "2026-11-30T17:09:36+00:00",
+        "inflected_forms": 304855,
+        "licenses": [
+          "CC-BY-3.0",
+          "CC-BY-SA-4.0",
+          "WordNet-3.0"
+        ],
+        "mean_definition_chars": 33.7,
+        "mean_forms_per_entry": 5.34,
+        "mean_translations_per_entry": 1.22,
+        "median_definition_chars": 24.0,
+        "pair": "sv-en",
+        "percent_entries_with_example": 22.91,
+        "percent_entries_with_forms": 90.39,
+        "percent_entries_with_translation": 67.74,
+        "senses": 81506,
+        "senses_gloss_only": 33012,
+        "senses_with_translation": 48494,
+        "source_lang": "sv",
+        "sources": [
+          {
+            "credit": "Swedish wordnet (SALDO), via Open Multilingual Wordnet 1.4",
+            "id": "omw-sv",
+            "kind": "omw-lmf",
+            "license": "CC-BY-3.0",
+            "url": "https://github.com/omwn/omw-data/releases/download/v1.4/omw-1.4.tar.xz"
+          },
+          {
+            "credit": "Princeton University WordNet 3.0",
+            "id": "pwn30",
+            "kind": "wordnet",
+            "license": "WordNet-3.0",
+            "url": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz"
+          },
+          {
+            "credit": "English Wiktionary (Swedish entries) via kaikki.org (wiktextract)",
+            "id": "wikt-sv-en",
+            "kind": "kaikki",
+            "license": "CC-BY-SA-4.0",
+            "url": "https://kaikki.org/dictionary/Swedish/kaikki.org-dictionary-Swedish.jsonl.gz"
+          }
+        ],
+        "target_lang": "en"
+      },
+      "name": "Swedish to English",
+      "pair": "sv-en",
+      "source_lang": "sv",
+      "target_lang": "en",
+      "tier": 4
+    },
+    {
       "archive_bytes": 8527318,
       "basename": "tr-en",
       "built": true,
@@ -6950,6 +7422,6 @@
       "tier": 2
     }
   ],
-  "generated_at": "2026-11-04T02:21:46+00:00",
+  "generated_at": "2026-11-30T17:20:44+00:00",
   "schema": 1
 }

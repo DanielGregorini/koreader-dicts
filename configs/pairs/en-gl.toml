@@ -1,0 +1,32 @@
+id = "en-gl"
+source_lang = "en"
+target_lang = "gl"
+tier = 1
+name = "English to Galician"
+bookname = "en-gl"
+basename = "en-gl"
+description = """\
+English to Galician, built by pivoting Princeton WordNet 3.0 through \
+the Galician wordnet and enriching with the English Wiktionary. Includes an \
+inflection index."""
+
+[pivot]
+source_side = "pwn30"
+target_side = "omw-gl"
+gloss_providers = ["pwn30"]
+gloss_langs = ["en"]
+keep_gloss_only = true
+max_translations = 5
+
+[[enrich]]
+source = "wikt-en-gl"
+add_new_headwords = true
+
+[inflections]
+wordnet_exceptions = "pwn30"
+rules = true
+from_sources = ["wikt-en-gl"]
+
+[benchmark]
+frequency_list = "freq/en_50k.txt"
+frequency_list_name = "OpenSubtitles 2018 English top 50k (hermitdave/FrequencyWords)"

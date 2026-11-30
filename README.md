@@ -24,6 +24,7 @@ Click a name to download. No account, no installer, nothing to sign up for.
 | **[en-nl](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-nl.zip)** | English → Dutch | 162,346 | 339,608 | 93.2% | 14 MB | CC BY-SA 4.0 |
 | **[en-fi](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-fi.zip)** | English → Finnish | 179,652 | 378,874 | 93.6% | 18 MB | CC BY-SA 4.0 |
 | **[en-fr](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-fr.zip)** | English → French | 84,803 | 127,148 | 87.4% | 7 MB | CeCILL-C |
+| **[en-gl](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-gl.zip)** | English → Galician | 152,949 | 318,730 | 92.5% | 12 MB | CC BY-SA 4.0 |
 | **[en-de](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-de.zip)** | English → German | 67,375 | 187,321 | 90.4% | 7 MB | CC BY-SA 4.0 |
 | **[en-el](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-el.zip)** | English → Greek | 158,536 | 329,527 | 93.4% | 14 MB | CC BY-SA 4.0 |
 | **[en-hi](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-hi.zip)** | English → Hindi | 18,027 | 57,415 | 72.1% | 2 MB | CC BY-SA 4.0 |
@@ -39,8 +40,10 @@ Click a name to download. No account, no installer, nothing to sign up for.
 | **[en-ro](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-ro.zip)** | English → Romanian | 155,849 | 325,022 | 92.6% | 13 MB | CC BY-SA 4.0 |
 | **[en-ru](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-ru.zip)** | English → Russian | 58,922 | 164,363 | 91.7% | 6 MB | CC BY-SA 4.0 |
 | **[en-es](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-es.zip)** | English → Spanish | 174,258 | 365,153 | 94.0% | 15 MB | CC BY-SA 4.0 |
+| **[en-sv](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-sv.zip)** | English → Swedish | 41,633 | 126,626 | 86.1% | 4 MB | CC BY-SA 4.0 |
 | **[en-tr](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-tr.zip)** | English → Turkish | 26,739 | 84,963 | 78.2% | 3 MB | CC BY-SA 4.0 |
 | **[en-uk](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-uk.zip)** | English → Ukrainian | 25,619 | 80,240 | 80.9% | 3 MB | CC BY-SA 4.0 |
+| **[en-vi](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/en-vi.zip)** | English → Vietnamese | 16,700 | 56,627 | 71.3% | 2 MB | CC BY-SA 4.0 |
 | **[pt-pt](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/pt-pt.zip)** | Portuguese | 81,068 | 457,723 | 84.5% | 7 MB | CC BY-SA 4.0 |
 | **[pt-en](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/pt-en.zip)** | Portuguese → English | 102,769 | 412,172 | 85.9% | 9 MB | CC BY-SA 4.0 |
 | **[pt-it](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/pt-it.zip)** | Portuguese → Italian | 34,816 | 125,638 | 73.4% | 3 MB | CC BY-SA 4.0 |
@@ -90,6 +93,8 @@ Click a name to download. No account, no installer, nothing to sign up for.
 | **[la-en](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/la-en.zip)** | Latin → English | 42,144 | 830,939 | — | 5 MB | CC BY-SA 4.0 |
 | **[ro-en](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/ro-en.zip)** | Romanian → English | 121,318 | 455,759 | 69.0% | 8 MB | CC BY-SA 4.0 |
 | **[ca-en](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/ca-en.zip)** | Catalan → English | 62,181 | 195,566 | 84.3% | 5 MB | CC BY-SA 4.0 |
+| **[sv-en](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/sv-en.zip)** | Swedish → English | 58,442 | 304,855 | 88.1% | 4 MB | CC BY-SA 4.0 |
+| **[gl-en](https://github.com/DanielGregorini/koreader-dicts/releases/latest/download/gl-en.zip)** | Galician → English | 35,232 | 214,944 | 74.0% | 3 MB | CC BY-SA 4.0 |
 
 Coverage is the share of the 10,000 most frequent words in the source language
 that a lookup resolves, inflected forms included — measured against a
@@ -141,8 +146,10 @@ for the same reason. A monolingual needs an edition written in its own
 language, which is why only Indonesian and Turkish have one among the
 languages added most recently.
 
-German, Russian, Czech, Hungarian, Ukrainian, Persian, Turkish, Hindi and
-Latin have no open wordnet, so their pairs are built from Wiktionary alone. `fr-pt` is built from Wiktionary too, for a
+German, Russian, Czech, Hungarian, Ukrainian, Persian, Turkish, Hindi,
+Latin and Vietnamese have no open wordnet, so their pairs are built from
+Wiktionary alone. `en-sv` is too: the Swedish wordnet has only 5,872 entries.
+`fr-pt` is built from Wiktionary too, for a
 different reason: the French and Portuguese wordnets carry licences that cannot
 legally be combined, and the build refuses to produce a file it cannot licence.
 
@@ -179,6 +186,8 @@ Adding a language pair is a config file and no code — see
 | FinnWordNet | via Open Multilingual Wordnet 1.4 | CC BY 3.0 |
 | Wordnet Bahasa | Indonesian, via Open Multilingual Wordnet 1.4 | MIT |
 | Romanian Wordnet | via Open Multilingual Wordnet 1.4 | CC BY-SA |
+| Swedish wordnet (SALDO) | via Open Multilingual Wordnet 1.4 | CC BY 3.0 |
+| Galnet | Galician, via Open Multilingual Wordnet 1.4 | CC BY 3.0 |
 | WOLF | French, via Open Multilingual Wordnet 1.4 | CeCILL-C |
 | Wiktionary | via [kaikki.org](https://kaikki.org/) (wiktextract) | CC BY-SA 4.0 |
 | OpenSubtitles 2018 frequency lists | hermitdave/FrequencyWords | CC BY-SA 4.0 |

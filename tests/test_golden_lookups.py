@@ -95,6 +95,18 @@ GOLDEN = [
     ("ca-en", "anaven", "go"),
     ("en-ca", "dog", "gos"),
     ("en-ca", "geese", "oca"),
+    # Swedish, Galician, Vietnamese. hundar, huset, gick, cans, correron are
+    # inflected and reach the entry only through .syn.
+    ("sv-en", "hundar", "dog"),
+    ("sv-en", "huset", "house"),
+    ("sv-en", "gick", "go"),
+    ("en-sv", "dog", "hund"),
+    ("en-sv", "geese", "gås"),
+    ("gl-en", "can", "dog"),
+    ("gl-en", "correron", "run"),
+    ("en-gl", "dog", "can"),
+    ("en-gl", "geese", "ganso"),
+    ("en-vi", "dog", "chó"),
 ]
 
 # Things that must never appear in a rendered entry.

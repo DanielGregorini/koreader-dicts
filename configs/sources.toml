@@ -1329,3 +1329,104 @@ lang = "ca"
 url = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ca/ca_50k.txt"
 license_id = "CC-BY-SA-4.0"
 credit = "hermitdave/FrequencyWords (OpenSubtitles 2018)"
+
+# --- Swedish and Vietnamese ----------------------------------------------------
+#
+# The Swedish wordnet is small (5,872 entries) and carries no definitions, so
+# the English edition's Swedish section is the substance. Only en-vi is built
+# for Vietnamese: compounds are written with spaces, so a tap selects one
+# syllable, and vi-en measured 49% of the top 10k with NFC lookups.
+
+[[source]]
+id = "omw-sv"
+kind = "omw-lmf"
+path = "omw/omw-sv/omw-sv.xml"
+lang = "sv"
+version = "1.4"
+url = "https://github.com/omwn/omw-data/releases/download/v1.4/omw-1.4.tar.xz"
+sha256 = "28be99fcb038171403cd057f62e7213d1ea4ea1cf00ab2fb99af190f39bb1d99"
+archive_member = "omw-1.4/omw-sv/omw-sv.xml"
+license_id = "CC-BY-3.0"
+credit = "Swedish wordnet (SALDO), via Open Multilingual Wordnet 1.4"
+
+[[source]]
+id = "wikt-sv-en"
+kind = "kaikki"
+path = "kaikki/enwiktionary-swedish.jsonl.gz"
+lang = "sv"
+url = "https://kaikki.org/dictionary/Swedish/kaikki.org-dictionary-Swedish.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary (Swedish entries) via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "sv", target_lang = "en" }
+
+[[source]]
+id = "wikt-en-sv"
+kind = "kaikki"
+path = "kaikki/enwiktionary-english.jsonl.gz"
+lang = "en"
+url = "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "en", target_lang = "sv" }
+
+[[source]]
+id = "wikt-en-vi"
+kind = "kaikki"
+path = "kaikki/enwiktionary-english.jsonl.gz"
+lang = "en"
+url = "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "en", target_lang = "vi" }
+
+[[source]]
+id = "freq-sv"
+kind = "frequency"
+path = "freq/sv_50k.txt"
+lang = "sv"
+url = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/sv/sv_50k.txt"
+license_id = "CC-BY-SA-4.0"
+credit = "hermitdave/FrequencyWords (OpenSubtitles 2018)"
+
+# --- Galician ------------------------------------------------------------------
+
+[[source]]
+id = "omw-gl"
+kind = "omw-lmf"
+path = "omw/omw-gl/omw-gl.xml"
+lang = "gl"
+version = "1.4"
+url = "https://github.com/omwn/omw-data/releases/download/v1.4/omw-1.4.tar.xz"
+sha256 = "28be99fcb038171403cd057f62e7213d1ea4ea1cf00ab2fb99af190f39bb1d99"
+archive_member = "omw-1.4/omw-gl/omw-gl.xml"
+license_id = "CC-BY-3.0"
+credit = "Galician wordnet (Galnet), via Open Multilingual Wordnet 1.4"
+
+[[source]]
+id = "wikt-gl-en"
+kind = "kaikki"
+path = "kaikki/enwiktionary-galician.jsonl.gz"
+lang = "gl"
+url = "https://kaikki.org/dictionary/Galician/kaikki.org-dictionary-Galician.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary (Galician entries) via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "gl", target_lang = "en" }
+
+[[source]]
+id = "wikt-en-gl"
+kind = "kaikki"
+path = "kaikki/enwiktionary-english.jsonl.gz"
+lang = "en"
+url = "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "en", target_lang = "gl" }
+
+[[source]]
+id = "freq-gl"
+kind = "frequency"
+path = "freq/gl_50k.txt"
+lang = "gl"
+url = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/gl/gl_50k.txt"
+license_id = "CC-BY-SA-4.0"
+credit = "hermitdave/FrequencyWords (OpenSubtitles 2018)"
