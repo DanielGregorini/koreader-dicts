@@ -102,6 +102,38 @@ subtitle-corpus frequency list, not estimated. Japanese, Chinese and Latin
 have no published list. Full measurements for each dictionary are on the
 [site](https://danielgregorini.github.io/koreader-dicts/).
 
+## Compared with other StarDict dictionaries
+
+Top-10k coverage for every pair the three projects have in common, measured the
+same way for all of them: the same frequency lists, the same independent
+StarDict reader, a headword or an inflected form counting as a hit. The best
+figure in each row is bold. koreader-dicts leads in 13 of 17 pairs.
+
+| pair | koreader-dicts | xxyzz/wiktionary_stardict | WikDict |
+|---|---:|---:|---:|
+| en-en | 98.9% | **99.0%** | — |
+| en-pt | **94.3%** | 53.5% | 63.1% |
+| en-es | **94.0%** | 75.8% | 65.3% |
+| en-de | **90.4%** | 55.2% | 65.3% |
+| en-fr | 87.4% | **91.4%** | 64.9% |
+| en-it | **93.7%** | 72.9% | 61.0% |
+| en-ru | **91.7%** | 75.2% | 65.3% |
+| pt-en | **85.9%** | 85.0% | 27.1% |
+| es-en | **91.4%** | 90.6% | 30.6% |
+| de-en | **92.4%** | 88.7% | 85.0% |
+| fr-en | 49.2% | **88.0%** | 68.0% |
+| it-en | 86.7% | **87.5%** | 34.4% |
+| ru-en | **92.2%** | 64.9% | 28.5% |
+| pt-pt | **84.5%** | 82.9% | — |
+| es-es | **90.2%** | 85.9% | — |
+| de-de | **92.9%** | 86.8% | — |
+| fr-fr | **95.4%** | 92.7% | — |
+
+Measured on 2026-11-30 against xxyzz/wiktionary_stardict release `20261128`
+and the WikDict StarDict files downloaded the same day. `fr-en` trails because
+it is built from the French wordnet without the English Wiktionary's French
+section.
+
 ## Install
 
 Unzip the download and copy the **folder** — not its contents — into the
