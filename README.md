@@ -232,3 +232,13 @@ is not the same across all pairs.
 
 The toolchain and the website are MIT — see [LICENSE](LICENSE). The
 dictionaries carry the licences listed above.
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=danielgregorini%2Fkoreader-dicts&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=danielgregorini/koreader-dicts&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=danielgregorini/koreader-dicts&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=danielgregorini/koreader-dicts&type=date&legend=top-left" />
+ </picture>
+</a>
