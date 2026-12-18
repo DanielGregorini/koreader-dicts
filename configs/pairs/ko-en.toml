@@ -22,6 +22,7 @@ add_new_headwords = true
 
 [inflections]
 from_sources = ["wikt-ko-en", "wikt-ko-def"]
+variants = ["korean-particles"]
 
 [benchmark]
 frequency_list = "freq/ko_50k.txt"

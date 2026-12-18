@@ -1,0 +1,24 @@
+# Coverage is not measured: past the first two thousand syllables the
+# Vietnamese subtitle list is mostly English words and subtitle codes.
+
+id = "vi-en"
+source_lang = "vi"
+target_lang = "en"
+tier = 2
+name = "Vietnamese to English"
+bookname = "vi-en"
+basename = "vi-en"
+description = """\
+Vietnamese to English, built from the Vietnamese section of the English \
+Wiktionary."""
+
+[[enrich]]
+source = "wikt-vi-en"
+add_new_headwords = true
+
+[inflections]
+from_sources = ["wikt-vi-en"]
+
+[benchmark]
+frequency_list = ""
+frequency_list_name = ""

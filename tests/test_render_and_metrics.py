@@ -164,3 +164,12 @@ def test_frequency_list_accepts_word_and_word_count_lines(tmp_path):
     path.write_text("you 28787591\ni 27086011\nthe\nYOU 5\n", encoding="utf-8")
     assert load_frequency_list(path) == ["you", "i", "the"]
     assert load_frequency_list(path, limit=2) == ["you", "i"]
+
+
+def test_frequency_list_is_nfc_and_can_require_letters(tmp_path):
+    from kdicts.bench.metrics import load_frequency_list
+
+    path = tmp_path / "list.txt"
+    path.write_text("что 90\nїї 80\nnghi\u0303 70\nпам'ять 60\n", encoding="utf-8")
+    assert load_frequency_list(path)[2] == "nghĩ"
+    assert load_frequency_list(path, require_letters="іїєґ'") == ["її", "пам'ять"]

@@ -23,7 +23,7 @@ source = "wikt-pt-fr"
 add_new_headwords = true
 
 [inflections]
-from_sources = ["wikt-pt-fr", "wikt-fr-def"]
+from_sources = ["wikt-pt-fr", "wikt-fr-en", "wikt-fr-def"]
 
 # The French edition's translation tables to Portuguese, which are far wider
 # than the Portuguese edition's French section, and its form tables.

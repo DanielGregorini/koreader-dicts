@@ -22,4 +22,6 @@ from_sources = ["wikt-uk-en"]
 
 [benchmark]
 frequency_list = "freq/uk_50k.txt"
-frequency_list_name = "OpenSubtitles 2018 Ukrainian top 50k (hermitdave/FrequencyWords)"
+frequency_list_name = "OpenSubtitles 2018 Ukrainian top 50k, words with і, ї, є, ґ or an apostrophe (hermitdave/FrequencyWords)"
+# The list mixes in Russian subtitles; only spellings Russian cannot have are counted.
+require_letters = "іїєґ'’ʼ"

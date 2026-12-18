@@ -1,0 +1,26 @@
+id = "pt-fr"
+source_lang = "pt"
+target_lang = "fr"
+tier = 2
+name = "Portuguese to French"
+bookname = "pt-fr"
+basename = "pt-fr"
+description = """\
+Portuguese to French, built from the Portuguese section of the French \
+Wiktionary and the Portuguese edition's translation tables. Includes an \
+inflection index."""
+
+[[enrich]]
+source = "wikt-fr-pt"
+add_new_headwords = true
+
+[[enrich]]
+source = "wikt-pt-to-fr"
+add_new_headwords = true
+
+[inflections]
+from_sources = ["wikt-pt-en", "wikt-pt-def"]
+
+[benchmark]
+frequency_list = "freq/pt_50k.txt"
+frequency_list_name = "OpenSubtitles 2018 Portuguese top 50k (hermitdave/FrequencyWords)"

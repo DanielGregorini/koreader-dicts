@@ -24,6 +24,7 @@ add_new_headwords = true
 
 [inflections]
 from_sources = ["wikt-ro-en"]
+variants = ["romanian-spellings"]
 
 [benchmark]
 frequency_list = "freq/ro_50k.txt"

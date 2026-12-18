@@ -96,8 +96,15 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   it: "Italian", ja: "Japanese", zh: "Chinese", id: "Indonesian", ar: "Arabic",
   ro: "Romanian", th: "Thai", nl: "Dutch", pl: "Polish", ms: "Malay",
   fi: "Finnish", sl: "Slovene", ca: "Catalan", eu: "Basque", hr: "Croatian",
-  sk: "Slovak", el: "Greek", ko: "Korean", cs: "Czech",
+  sk: "Slovak", el: "Greek", ko: "Korean", cs: "Czech", ru: "Russian",
+  sv: "Swedish", gl: "Galician", vi: "Vietnamese", hu: "Hungarian",
+  uk: "Ukrainian", fa: "Persian", tr: "Turkish", la: "Latin", hi: "Hindi",
+  da: "Danish", nb: "Norwegian Bokmål", bg: "Bulgarian", sr: "Serbian",
+  bs: "Bosnian",
 };
+
+// Intl reads "sh" as Serbian (Latin); Wiktionary's Serbo-Croatian is all three.
+const LANGUAGE_GROUPS: Record<string, string[]> = { sh: ["hr", "sr", "bs"] };
 
 const displayNames = new Map<string, Intl.DisplayNames | null>();
 
@@ -116,6 +123,8 @@ function namesFor(locale: string): Intl.DisplayNames | null {
 // they are the one string set that has to exist in seven interface languages
 // for every code we might ever publish.
 export function languageName(code: string, locale = "en"): string {
+  const group = LANGUAGE_GROUPS[code];
+  if (group) return group.map((member) => languageName(member, locale)).join(" / ");
   const resolved = namesFor(locale)?.of(code);
   return resolved && resolved !== code ? resolved : (LANGUAGE_NAMES[code] ?? code);
 }

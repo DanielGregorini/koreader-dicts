@@ -38,6 +38,7 @@ from pathlib import Path
 from typing import Any
 
 from ..ir import Entry, Pos, Provenance, Sense, normalise_headword
+from ..variants import portuguese_enclitics
 from .base import (
     SourceError,
     SourceSpec,
@@ -72,6 +73,26 @@ INFLECTION_TAG_DENYLIST: frozenset[str] = frozenset({
     # at five times the index. An index a Kindle cannot hold reaches nothing.
     "possessive", "singular-possessive", "plural-possessive",
 })
+
+_POSSESSIVE_TAGS = frozenset({"possessive", "singular-possessive", "plural-possessive"})
+
+#: wiktextract's markers for a pointer sense; not something to show a reader.
+_POINTER_TAGS = frozenset({"alt-of", "form-of"})
+
+
+
+def _takes_enclitic(tags: set[str]) -> bool:
+    """Portuguese verb forms that commonly carry a hyphenated pronoun."""
+    if "negative" in tags or "personal" in tags:
+        return False
+    if "infinitive" in tags or "imperative" in tags:
+        return True
+    singular = "singular" in tags and bool(tags & {"first-person", "third-person"})
+    if {"present", "indicative"} <= tags:
+        return singular or ("plural" in tags and bool(tags & {"first-person", "third-person"}))
+    if {"preterite", "indicative"} <= tags:
+        return singular or {"plural", "third-person"} <= tags
+    return False
 
 #: Synonyms shown on one entry. Six is what fits on an e-reader popup above the
 #: definition; past that the reader is scrolling to reach the meaning.
@@ -118,6 +139,16 @@ def _gloss(sense: dict[str, Any]) -> str:
     return str(glosses[-1]).strip() if glosses else ""
 
 
+def _points_to_a_word(sense: dict[str, Any]) -> bool:
+    """True when the sense is a form-of or alt-of pointer to a single word."""
+    pointers = list(sense.get("form_of") or ()) + list(sense.get("alt_of") or ())
+    return any(
+        (word := str(p.get("word", "")).strip()) and " " not in word
+        for p in pointers
+        if isinstance(p, dict)
+    )
+
+
 def _pos(raw: str) -> Pos:
     return POS_MAP.get(raw, Pos.UNKNOWN)
 
@@ -150,6 +181,14 @@ class KaikkiSource:
             raise SourceError(f"source {spec.id!r}: kaikki source needs a target_lang")
         max_senses = options.get("max_senses", 12)
         self.max_senses = int(max_senses) if isinstance(max_senses, int) else 12
+        self._form_denylist = (
+            INFLECTION_TAG_DENYLIST - _POSSESSIVE_TAGS
+            if options.get("keep_possessives")
+            else INFLECTION_TAG_DENYLIST
+        )
+        self._enclitics = str(options.get("enclitics", ""))
+        if self._enclitics not in {"", "pt"}:
+            raise SourceError(f"source {spec.id!r}: unknown enclitics {self._enclitics!r}")
 
     @property
     def source_lang(self) -> str:
@@ -340,7 +379,9 @@ class KaikkiSource:
             for rank, raw in enumerate(page.get("senses", ())[: self.max_senses], start=1):
                 # A "plural of dog" sense is an inflection pointer, not a
                 # meaning; it belongs in the .syn file, handled by inflections().
-                if raw.get("form_of") or raw.get("alt_of"):
+                # A pointer to several words ("della" -> "di la") resolves to no
+                # headword, so the gloss is the only meaning the entry has.
+                if _points_to_a_word(raw):
                     continue
                 text = _gloss(raw)
                 if not text or _POINTER_GLOSS.match(text):
@@ -367,7 +408,7 @@ class KaikkiSource:
                             for e in raw.get("examples", ())
                             if e.get("text")
                         )[:3],
-                        labels=tuple(str(t) for t in raw.get("tags", ()) if t),
+                        labels=tuple(str(t) for t in raw.get("tags", ()) if t and t not in _POINTER_TAGS),
                         provenance=provenance,
                         rank=rank,
                     )
@@ -445,9 +486,12 @@ class KaikkiSource:
 
     def _forms(self, page: dict[str, Any], headword: str) -> set[str]:
         out: set[str] = set()
+        hosts: set[str] = set()
+        if self._enclitics and page.get("pos") == "verb":
+            hosts.add(headword)
         for row in page.get("forms", ()):
             tags = {str(t) for t in row.get("tags", ())}
-            if tags & INFLECTION_TAG_DENYLIST:
+            if tags & self._form_denylist:
                 continue
             form = normalise_headword(str(row.get("form", "")))
             if not form or form.lower() in _PLACEHOLDER_FORMS or form == headword:
@@ -460,6 +504,10 @@ class KaikkiSource:
             if " " in form and " " not in headword:
                 continue
             out.add(form)
+            if hosts and _takes_enclitic(tags):
+                hosts.add(form)
+        for host in hosts:
+            out |= portuguese_enclitics(host)
         return out
 
     @staticmethod

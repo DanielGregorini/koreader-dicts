@@ -1,0 +1,25 @@
+id = "fr-de"
+source_lang = "fr"
+target_lang = "de"
+tier = 2
+name = "French to German"
+bookname = "fr-de"
+basename = "fr-de"
+description = """\
+French to German, built from the French section of the German Wiktionary \
+and the French edition's translation tables. Includes an inflection index."""
+
+[[enrich]]
+source = "wikt-de-fr"
+add_new_headwords = true
+
+[[enrich]]
+source = "wikt-fr-to-de"
+add_new_headwords = true
+
+[inflections]
+from_sources = ["wikt-fr-en", "wikt-fr-def"]
+
+[benchmark]
+frequency_list = "freq/fr_50k.txt"
+frequency_list_name = "OpenSubtitles 2018 French top 50k (hermitdave/FrequencyWords)"

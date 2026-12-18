@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from .sources import SourceSpec
+from .variants import VARIANTS
 
 __all__ = [
     "BenchmarkSpec",
@@ -70,12 +71,16 @@ class InflectionSpec:
     #: spelling (Japanese: kana pages, kanji pointers); unsafe as a default,
     #: because elsewhere aliases chain through homographs.
     follow_aliases: bool = False
+    #: Names from :data:`kdicts.variants.VARIANTS`, applied in order.
+    variants: list[str] = field(default_factory=list)
 
 
 @dataclass(slots=True)
 class BenchmarkSpec:
     frequency_list: str = ""
     frequency_list_name: str = ""
+    #: Count only list words containing one of these letters.
+    require_letters: str = ""
 
 
 @dataclass(slots=True)
@@ -196,12 +201,17 @@ def load_pair(path: Path | str) -> PairConfig:
         rules=bool(raw_inflections.get("rules", False)),
         from_sources=list(raw_inflections.get("from_sources", [])),
         follow_aliases=bool(raw_inflections.get("follow_aliases", False)),
+        variants=list(raw_inflections.get("variants", [])),
     )
+    unknown = [name for name in config.inflections.variants if name not in VARIANTS]
+    if unknown:
+        raise ConfigError(f"{path}: unknown [inflections] variants {unknown}")
 
     raw_benchmark = data.get("benchmark", {})
     config.benchmark = BenchmarkSpec(
         frequency_list=raw_benchmark.get("frequency_list", ""),
         frequency_list_name=raw_benchmark.get("frequency_list_name", ""),
+        require_letters=raw_benchmark.get("require_letters", ""),
     )
 
     # A pair with neither a pivot nor an enrich source would produce nothing.

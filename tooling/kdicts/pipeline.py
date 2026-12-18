@@ -32,6 +32,7 @@ from .merge.inflect import english_forms, wordnet_exceptions
 from .merge.pivot import PivotConfig, PivotStats, build_pivot
 from .package import ifo_description, write_package_files, write_zip
 from .sources import SourceSpec, build_source
+from .variants import apply_variants
 from .verify.stardict_reader import StarDictReader
 from .writers.render import RenderOptions, render_entry
 from .writers.stardict import IfoMeta, WriteReport, write_stardict
@@ -240,7 +241,11 @@ def build_pair(
     if pair.benchmark.frequency_list:
         frequency_path = data_root / pair.benchmark.frequency_list
         if frequency_path.exists():
-            frequency_words = load_frequency_list(frequency_path, limit=max(_cutoffs()))
+            frequency_words = load_frequency_list(
+                frequency_path,
+                limit=max(_cutoffs()),
+                require_letters=pair.benchmark.require_letters,
+            )
         else:
             notes.append(f"frequency list {frequency_path} missing; coverage not measured")
 
@@ -361,6 +366,21 @@ def _attach_all_inflections(
             entry.forms |= generated
             added += len(generated)
         notes.append(f"inflections: +{added} from morphological rules")
+
+    if spec.variants:
+        added = 0
+        for entry in dictionary:
+            generated = apply_variants(
+                entry.headword,
+                entry.forms,
+                frozenset(sense.pos for sense in entry.senses),
+                spec.variants,
+            )
+            generated -= entry.forms
+            generated.discard(entry.headword)
+            entry.forms |= generated
+            added += len(generated)
+        notes.append(f"inflections: +{added} spelling variants ({', '.join(spec.variants)})")
 
     return notes
 

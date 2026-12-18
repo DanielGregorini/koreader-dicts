@@ -1,0 +1,30 @@
+# The Norwegian Bokmål wordnet has a few thousand entries, too few to pivot through,
+# so this pair is built from Wiktionary alone.
+
+id = "en-nb"
+source_lang = "en"
+target_lang = "nb"
+tier = 2
+name = "English to Norwegian Bokmål"
+bookname = "en-nb"
+basename = "en-nb"
+description = """\
+English to Norwegian Bokmål, built from the English Wiktionary's \
+translation tables. Includes an inflection index."""
+
+[[enrich]]
+source = "wikt-en-nb"
+add_new_headwords = true
+
+[[enrich]]
+source = "wikt-en-no"
+add_new_headwords = true
+
+[inflections]
+wordnet_exceptions = "pwn30"
+rules = true
+from_sources = ["wikt-en-nb"]
+
+[benchmark]
+frequency_list = "freq/en_50k.txt"
+frequency_list_name = "OpenSubtitles 2018 English top 50k (hermitdave/FrequencyWords)"

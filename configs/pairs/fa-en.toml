@@ -19,6 +19,7 @@ add_new_headwords = true
 
 [inflections]
 from_sources = ["wikt-fa-en"]
+variants = ["persian-letters"]
 
 [benchmark]
 frequency_list = "freq/fa_50k.txt"

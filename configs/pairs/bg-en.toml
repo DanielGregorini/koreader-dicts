@@ -1,0 +1,24 @@
+# The Bulgarian wordnet has a few thousand entries, too few to pivot through,
+# so this pair is built from Wiktionary alone.
+
+id = "bg-en"
+source_lang = "bg"
+target_lang = "en"
+tier = 2
+name = "Bulgarian to English"
+bookname = "bg-en"
+basename = "bg-en"
+description = """\
+Bulgarian to English, built from the Bulgarian section of the English \
+Wiktionary. Includes an inflection index."""
+
+[[enrich]]
+source = "wikt-bg-en"
+add_new_headwords = true
+
+[inflections]
+from_sources = ["wikt-bg-en"]
+
+[benchmark]
+frequency_list = "freq/bg_50k.txt"
+frequency_list_name = "OpenSubtitles 2018 Bulgarian top 50k (hermitdave/FrequencyWords)"

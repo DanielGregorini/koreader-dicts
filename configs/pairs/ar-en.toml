@@ -29,6 +29,7 @@ add_new_headwords = true
 
 [inflections]
 from_sources = ["wikt-ar-en"]
+variants = ["arabic-spellings", "arabic-proclitics"]
 
 [benchmark]
 frequency_list = "freq/ar_50k.txt"

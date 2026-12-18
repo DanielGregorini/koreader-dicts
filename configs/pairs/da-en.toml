@@ -1,0 +1,24 @@
+# The Danish wordnet has a few thousand entries, too few to pivot through,
+# so this pair is built from Wiktionary alone.
+
+id = "da-en"
+source_lang = "da"
+target_lang = "en"
+tier = 2
+name = "Danish to English"
+bookname = "da-en"
+basename = "da-en"
+description = """\
+Danish to English, built from the Danish section of the English \
+Wiktionary. Includes an inflection index."""
+
+[[enrich]]
+source = "wikt-da-en"
+add_new_headwords = true
+
+[inflections]
+from_sources = ["wikt-da-en"]
+
+[benchmark]
+frequency_list = "freq/da_50k.txt"
+frequency_list_name = "OpenSubtitles 2018 Danish top 50k (hermitdave/FrequencyWords)"

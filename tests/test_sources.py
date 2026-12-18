@@ -360,3 +360,73 @@ def test_kaikki_reports_the_line_number_of_bad_json(tmp_path):
 def test_unknown_source_kind_lists_the_known_ones(tmp_path):
     with pytest.raises(SourceError, match="Known kinds"):
         build_source(SourceSpec(id="x", kind="carrier-pigeon", path="."), tmp_path)
+
+
+def _kaikki_pages(tmp_path, pages):
+    import json
+
+    path = tmp_path / "pages.jsonl"
+    path.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in pages), encoding="utf-8")
+    return path
+
+
+def test_kaikki_keeps_a_pointer_to_several_words_as_a_meaning(tmp_path):
+    """"della" points at "di la", which is no headword; its gloss is all it has."""
+    path = _kaikki_pages(tmp_path, [
+        {"word": "della", "lang_code": "it", "pos": "contraction", "senses": [
+            {"glosses": ["contraction of di la; of the"], "alt_of": [{"word": "di la"}]}]},
+        {"word": "cani", "lang_code": "it", "pos": "noun", "senses": [
+            {"glosses": ["plural of cane"], "form_of": [{"word": "cane"}]}]},
+    ])
+    source = build_source(
+        SourceSpec(id="wikt-it-en", kind="kaikki", path=path.name, lang="it",
+                   options={"mode": "foreign_entries", "source_lang": "it", "target_lang": "en"}),
+        tmp_path,
+    )
+    entries = {e.headword: e for e in source.entries()}
+    assert entries["della"].senses[0].gloss == "contraction of di la; of the"
+    assert "cani" not in entries
+
+
+def _possessive_page():
+    return {"word": "apa", "lang_code": "hu", "pos": "noun",
+            "senses": [{"glosses": ["father"]}],
+            "forms": [{"form": "apák", "tags": ["plural"]},
+                      {"form": "apám", "tags": ["possessive", "first-person", "singular"]}]}
+
+
+def test_kaikki_keeps_possessives_only_when_asked(tmp_path):
+    path = _kaikki_pages(tmp_path, [_possessive_page()])
+
+    def forms(**extra):
+        source = build_source(
+            SourceSpec(id="wikt-hu-en", kind="kaikki", path=path.name, lang="hu",
+                       options={"mode": "foreign_entries", "source_lang": "hu",
+                                "target_lang": "en", **extra}),
+            tmp_path,
+        )
+        return {form for form, _ in source.inflections()}
+
+    assert forms() == {"apák"}
+    assert forms(keep_possessives=True) == {"apák", "apám"}
+
+
+def test_kaikki_portuguese_enclitics_attach_to_selected_verb_forms(tmp_path):
+    path = _kaikki_pages(tmp_path, [
+        {"word": "deixar", "lang_code": "pt", "pos": "verb", "senses": [{"glosses": ["to let"]}],
+         "forms": [
+             {"form": "deixa", "tags": ["imperative", "second-person", "singular"]},
+             {"form": "deixava", "tags": ["imperfect", "indicative", "third-person", "singular"]},
+             {"form": "deixes", "tags": ["imperative", "negative", "second-person", "singular"]},
+         ]},
+    ])
+    source = build_source(
+        SourceSpec(id="wikt-pt-en", kind="kaikki", path=path.name, lang="pt",
+                   options={"mode": "foreign_entries", "source_lang": "pt", "target_lang": "en",
+                            "enclitics": "pt"}),
+        tmp_path,
+    )
+    forms = {form for form, _ in source.inflections()}
+    assert {"deixa-me", "deixá-lo", "deixar-te"} <= forms
+    assert "deixava-me" not in forms
+    assert "deixes-me" not in forms

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import statistics
+import unicodedata
 from collections.abc import Iterable, Sequence
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
@@ -109,21 +110,30 @@ class Metrics:
         return data
 
 
-def load_frequency_list(path: Path | str, limit: int | None = None) -> list[str]:
+def load_frequency_list(
+    path: Path | str,
+    limit: int | None = None,
+    *,
+    require_letters: str = "",
+) -> list[str]:
     """Read a frequency list: one word per line, most frequent first.
 
     Lines of the form ``word<whitespace>count`` are accepted too, which is what
-    most published lists actually look like.
+    most published lists actually look like. Words are NFC-normalised; with
+    *require_letters*, a word lacking all of them is skipped.
     """
     words: list[str] = []
     seen: set[str] = set()
+    required = set(require_letters)
     with Path(path).open("r", encoding="utf-8", errors="replace") as handle:
         for line in handle:
             token = line.strip().split()
             if not token:
                 continue
-            word = token[0].strip().lower()
+            word = unicodedata.normalize("NFC", token[0].strip().lower())
             if not word or word in seen:
+                continue
+            if required and not required & set(word):
                 continue
             seen.add(word)
             words.append(word)

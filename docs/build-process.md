@@ -118,7 +118,28 @@ reader tapping a single word can never reach, and possessive-suffixed forms.
 Finnish is why: its tables list six possessive paradigms on top of the thirty
 case forms, 21 of the 26 million forms they yield, and measured against the top
 50k Finnish words they reach 3,494 more at five times the index. An index a
-Kindle cannot hold reaches nothing.
+Kindle cannot hold reaches nothing. Hungarian keeps them (`keep_possessives`
+on its source): its tables list one possessive per person, not six paradigms
+times every case, and *apám* or *anyám* are among the commonest words a
+reader taps.
+
+Some text is written in spellings no source lists, so a pair can name
+generators under `[inflections] variants` (`tooling/kdicts/variants.py`):
+
+| variant | what it adds |
+|---|---|
+| `romanian-spellings` | cedilla ş/ţ, the pre-1993 î for â, no diacritics |
+| `persian-letters` | Arabic ي and ك for ی and ک, words without ZWNJ |
+| `arabic-spellings` | alef without hamza, final ى/ي, tanween on a final alef |
+| `arabic-proclitics` | و on any word; ب and ل on nominals |
+| `korean-particles` | case and topic particles on noun headwords |
+
+Portuguese verbs get their hyphenated pronouns (*deixa-me*, *fazê-lo*) from
+the source instead (`enclitics = "pt"`), because the form tables say which
+forms are infinitives, imperatives or present and preterite indicatives.
+
+A sense that points at more than one word — *della*, "contraction of di la" —
+is kept as a meaning, because no headword exists for the pointer to resolve to.
 
 The build also refuses an index that no reader can reach: if forms were
 attached and not one of the words in the frequency list resolves through the

@@ -28,6 +28,7 @@ max_translations = 6
 # inflected form reaches its synonym set even though nothing here is glossed.
 [inflections]
 from_sources = ["wikt-ar-en"]
+variants = ["arabic-spellings", "arabic-proclitics"]
 
 [benchmark]
 frequency_list = "freq/ar_50k.txt"

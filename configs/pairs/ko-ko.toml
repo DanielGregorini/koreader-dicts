@@ -25,6 +25,7 @@ add_new_headwords = true
 # gloss language, and are often fuller than the edition's own.
 [inflections]
 from_sources = ["wikt-ko-def", "wikt-ko-en"]
+variants = ["korean-particles"]
 
 [benchmark]
 frequency_list = "freq/ko_50k.txt"

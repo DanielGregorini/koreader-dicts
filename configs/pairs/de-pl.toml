@@ -1,0 +1,25 @@
+id = "de-pl"
+source_lang = "de"
+target_lang = "pl"
+tier = 2
+name = "German to Polish"
+bookname = "de-pl"
+basename = "de-pl"
+description = """\
+German to Polish, built from the German section of the Polish Wiktionary \
+and the German edition's translation tables. Includes an inflection index."""
+
+[[enrich]]
+source = "wikt-pl-de"
+add_new_headwords = true
+
+[[enrich]]
+source = "wikt-de-to-pl"
+add_new_headwords = true
+
+[inflections]
+from_sources = ["wikt-de-en", "wikt-de-def"]
+
+[benchmark]
+frequency_list = "freq/de_50k.txt"
+frequency_list_name = "OpenSubtitles 2018 German top 50k (hermitdave/FrequencyWords)"

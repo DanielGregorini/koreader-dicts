@@ -28,7 +28,7 @@ source = "wikt-pt-to-es"
 add_new_headwords = true
 
 [inflections]
-from_sources = ["wikt-pt-def"]
+from_sources = ["wikt-pt-en", "wikt-pt-def"]
 
 [benchmark]
 frequency_list = "freq/pt_50k.txt"

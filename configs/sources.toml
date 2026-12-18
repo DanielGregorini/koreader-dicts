@@ -901,7 +901,7 @@ lang = "pt"
 url = "https://kaikki.org/dictionary/Portuguese/kaikki.org-dictionary-Portuguese.jsonl.gz"
 license_id = "CC-BY-SA-4.0"
 credit = "English Wiktionary (Portuguese entries) via kaikki.org (wiktextract)"
-options = { mode = "foreign_entries", source_lang = "pt", target_lang = "en" }
+options = { mode = "foreign_entries", source_lang = "pt", target_lang = "en", enclitics = "pt" }
 
 [[source]]
 id = "wikt-fr-en"
@@ -1016,7 +1016,7 @@ lang = "hu"
 url = "https://kaikki.org/dictionary/Hungarian/kaikki.org-dictionary-Hungarian.jsonl.gz"
 license_id = "CC-BY-SA-4.0"
 credit = "English Wiktionary (Hungarian entries) via kaikki.org (wiktextract)"
-options = { mode = "foreign_entries", source_lang = "hu", target_lang = "en" }
+options = { mode = "foreign_entries", source_lang = "hu", target_lang = "en", keep_possessives = true }
 
 [[source]]
 id = "wikt-uk-en"
@@ -1430,3 +1430,514 @@ lang = "gl"
 url = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/gl/gl_50k.txt"
 license_id = "CC-BY-SA-4.0"
 credit = "hermitdave/FrequencyWords (OpenSubtitles 2018)"
+
+# --- French without WOLF -------------------------------------------------------
+# WOLF is CeCILL-C and cannot be combined with Wiktionary, so the French pairs
+# are built from the editions' French sections and translation tables instead.
+
+[[source]]
+id = "wikt-en-fr"
+kind = "kaikki"
+path = "kaikki/enwiktionary-english.jsonl.gz"
+lang = "en"
+url = "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "en", target_lang = "fr" }
+
+[[source]]
+id = "wikt-fr-to-en"
+kind = "kaikki"
+path = "kaikki/frwiktionary.jsonl.gz"
+lang = "fr"
+url = "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "French Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "fr", target_lang = "en" }
+
+[[source]]
+id = "wikt-fr-to-es"
+kind = "kaikki"
+path = "kaikki/frwiktionary.jsonl.gz"
+lang = "fr"
+url = "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "French Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "fr", target_lang = "es" }
+
+[[source]]
+id = "wikt-fr-to-it"
+kind = "kaikki"
+path = "kaikki/frwiktionary.jsonl.gz"
+lang = "fr"
+url = "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "French Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "fr", target_lang = "it" }
+
+# Spanish and Italian words defined in the French edition.
+[[source]]
+id = "wikt-fr-es"
+kind = "kaikki"
+path = "kaikki/frwiktionary.jsonl.gz"
+lang = "fr"
+url = "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "French Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "es", target_lang = "fr" }
+
+[[source]]
+id = "wikt-fr-it"
+kind = "kaikki"
+path = "kaikki/frwiktionary.jsonl.gz"
+lang = "fr"
+url = "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "French Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "it", target_lang = "fr" }
+
+# French words defined in the Spanish and Italian editions.
+[[source]]
+id = "wikt-es-fr"
+kind = "kaikki"
+path = "kaikki/eswiktionary.jsonl.gz"
+lang = "es"
+url = "https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Spanish Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "fr", target_lang = "es" }
+
+[[source]]
+id = "wikt-it-fr"
+kind = "kaikki"
+path = "kaikki/itwiktionary.jsonl.gz"
+lang = "it"
+url = "https://kaikki.org/itwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Italian Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "fr", target_lang = "it" }
+
+[[source]]
+id = "wikt-es-to-fr"
+kind = "kaikki"
+path = "kaikki/eswiktionary.jsonl.gz"
+lang = "es"
+url = "https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Spanish Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "es", target_lang = "fr" }
+
+[[source]]
+id = "wikt-it-to-fr"
+kind = "kaikki"
+path = "kaikki/itwiktionary.jsonl.gz"
+lang = "it"
+url = "https://kaikki.org/itwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Italian Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "it", target_lang = "fr" }
+
+# --- Chinese -------------------------------------------------------------------
+
+[[source]]
+id = "wikt-zh-en"
+kind = "kaikki"
+path = "kaikki/enwiktionary-chinese.jsonl.gz"
+lang = "zh"
+url = "https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary (Chinese entries) via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "zh", target_lang = "en" }
+
+[[source]]
+id = "wikt-zh-to-en"
+kind = "kaikki"
+path = "kaikki/zhwiktionary.jsonl.gz"
+lang = "zh"
+url = "https://kaikki.org/zhwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Chinese Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "zh", target_lang = "en" }
+
+# --- Vietnamese ----------------------------------------------------------------
+
+[[source]]
+id = "wikt-vi-en"
+kind = "kaikki"
+path = "kaikki/enwiktionary-vietnamese.jsonl.gz"
+lang = "vi"
+url = "https://kaikki.org/dictionary/Vietnamese/kaikki.org-dictionary-Vietnamese.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary (Vietnamese entries) via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "vi", target_lang = "en" }
+
+# --- Danish --------------------------------------------------------------------
+
+[[source]]
+id = "wikt-da-en"
+kind = "kaikki"
+path = "kaikki/enwiktionary-danish.jsonl.gz"
+lang = "da"
+url = "https://kaikki.org/dictionary/Danish/kaikki.org-dictionary-Danish.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary (Danish entries) via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "da", target_lang = "en" }
+
+[[source]]
+id = "wikt-en-da"
+kind = "kaikki"
+path = "kaikki/enwiktionary-english.jsonl.gz"
+lang = "en"
+url = "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "en", target_lang = "da" }
+
+[[source]]
+id = "freq-da"
+kind = "frequency"
+path = "freq/da_50k.txt"
+lang = "da"
+url = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/da/da_50k.txt"
+license_id = "CC-BY-SA-4.0"
+credit = "hermitdave/FrequencyWords (OpenSubtitles 2018)"
+
+# --- Norwegian Bokmål ----------------------------------------------------------
+
+[[source]]
+id = "wikt-nb-en"
+kind = "kaikki"
+path = "kaikki/enwiktionary-norwegian-bokmal.jsonl.gz"
+lang = "nb"
+url = "https://kaikki.org/dictionary/Norwegian%20Bokm%C3%A5l/kaikki.org-dictionary-NorwegianBokm%C3%A5l.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary (Norwegian Bokmål entries) via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "nb", target_lang = "en" }
+
+[[source]]
+id = "wikt-en-nb"
+kind = "kaikki"
+path = "kaikki/enwiktionary-english.jsonl.gz"
+lang = "en"
+url = "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "en", target_lang = "nb" }
+
+# Rows filed under plain "Norwegian", where Bokmål and Nynorsk agree.
+[[source]]
+id = "wikt-en-no"
+kind = "kaikki"
+path = "kaikki/enwiktionary-english.jsonl.gz"
+lang = "en"
+url = "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "en", target_lang = "no" }
+
+[[source]]
+id = "freq-no"
+kind = "frequency"
+path = "freq/no_50k.txt"
+lang = "nb"
+url = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/no/no_50k.txt"
+license_id = "CC-BY-SA-4.0"
+credit = "hermitdave/FrequencyWords (OpenSubtitles 2018)"
+
+# --- Serbo-Croatian ------------------------------------------------------------
+# Wiktionary treats Croatian, Serbian and Bosnian as one language, in both
+# scripts. The Croatian wordnet supplies the pivot.
+
+[[source]]
+id = "omw-hr"
+kind = "omw-lmf"
+path = "omw/omw-hr/omw-hr.xml"
+lang = "sh"
+version = "1.4"
+url = "https://github.com/omwn/omw-data/releases/download/v1.4/omw-1.4.tar.xz"
+sha256 = "28be99fcb038171403cd057f62e7213d1ea4ea1cf00ab2fb99af190f39bb1d99"
+archive_member = "omw-1.4/omw-hr/omw-hr.xml"
+license_id = "CC-BY-3.0"
+credit = "Croatian WordNet, via Open Multilingual Wordnet 1.4"
+
+[[source]]
+id = "wikt-sh-en"
+kind = "kaikki"
+path = "kaikki/enwiktionary-serbo-croatian.jsonl.gz"
+lang = "sh"
+url = "https://kaikki.org/dictionary/Serbo-Croatian/kaikki.org-dictionary-SerboCroatian.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary (Serbo-Croatian entries) via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "sh", target_lang = "en" }
+
+[[source]]
+id = "wikt-en-sh"
+kind = "kaikki"
+path = "kaikki/enwiktionary-english.jsonl.gz"
+lang = "en"
+url = "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "en", target_lang = "sh" }
+
+[[source]]
+id = "freq-hr"
+kind = "frequency"
+path = "freq/hr_50k.txt"
+lang = "sh"
+url = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/hr/hr_50k.txt"
+license_id = "CC-BY-SA-4.0"
+credit = "hermitdave/FrequencyWords (OpenSubtitles 2018)"
+
+# --- Bulgarian -----------------------------------------------------------------
+
+[[source]]
+id = "wikt-bg-en"
+kind = "kaikki"
+path = "kaikki/enwiktionary-bulgarian.jsonl.gz"
+lang = "bg"
+url = "https://kaikki.org/dictionary/Bulgarian/kaikki.org-dictionary-Bulgarian.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary (Bulgarian entries) via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "bg", target_lang = "en" }
+
+[[source]]
+id = "wikt-en-bg"
+kind = "kaikki"
+path = "kaikki/enwiktionary-english.jsonl.gz"
+lang = "en"
+url = "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "English Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "en", target_lang = "bg" }
+
+[[source]]
+id = "freq-bg"
+kind = "frequency"
+path = "freq/bg_50k.txt"
+lang = "bg"
+url = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/bg/bg_50k.txt"
+license_id = "CC-BY-SA-4.0"
+credit = "hermitdave/FrequencyWords (OpenSubtitles 2018)"
+
+# --- Pairs between two languages other than English ---------------------------
+
+[[source]]
+id = "wikt-pt-to-fr"
+kind = "kaikki"
+path = "kaikki/ptwiktionary.jsonl.gz"
+lang = "pt"
+url = "https://kaikki.org/ptwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Portuguese Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "pt", target_lang = "fr" }
+
+[[source]]
+id = "wikt-fr-pt"
+kind = "kaikki"
+path = "kaikki/frwiktionary.jsonl.gz"
+lang = "fr"
+url = "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "French Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "pt", target_lang = "fr" }
+
+[[source]]
+id = "wikt-de-to-fr"
+kind = "kaikki"
+path = "kaikki/dewiktionary.jsonl.gz"
+lang = "de"
+url = "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "German Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "de", target_lang = "fr" }
+
+[[source]]
+id = "wikt-fr-de"
+kind = "kaikki"
+path = "kaikki/frwiktionary.jsonl.gz"
+lang = "fr"
+url = "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "French Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "de", target_lang = "fr" }
+
+[[source]]
+id = "wikt-fr-to-de"
+kind = "kaikki"
+path = "kaikki/frwiktionary.jsonl.gz"
+lang = "fr"
+url = "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "French Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "fr", target_lang = "de" }
+
+[[source]]
+id = "wikt-de-fr"
+kind = "kaikki"
+path = "kaikki/dewiktionary.jsonl.gz"
+lang = "de"
+url = "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "German Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "fr", target_lang = "de" }
+
+[[source]]
+id = "wikt-de-to-pt"
+kind = "kaikki"
+path = "kaikki/dewiktionary.jsonl.gz"
+lang = "de"
+url = "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "German Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "de", target_lang = "pt" }
+
+[[source]]
+id = "wikt-pt-de"
+kind = "kaikki"
+path = "kaikki/ptwiktionary.jsonl.gz"
+lang = "pt"
+url = "https://kaikki.org/ptwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Portuguese Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "de", target_lang = "pt" }
+
+[[source]]
+id = "wikt-pt-to-de"
+kind = "kaikki"
+path = "kaikki/ptwiktionary.jsonl.gz"
+lang = "pt"
+url = "https://kaikki.org/ptwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Portuguese Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "pt", target_lang = "de" }
+
+[[source]]
+id = "wikt-de-pt"
+kind = "kaikki"
+path = "kaikki/dewiktionary.jsonl.gz"
+lang = "de"
+url = "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "German Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "pt", target_lang = "de" }
+
+[[source]]
+id = "wikt-de-to-es"
+kind = "kaikki"
+path = "kaikki/dewiktionary.jsonl.gz"
+lang = "de"
+url = "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "German Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "de", target_lang = "es" }
+
+[[source]]
+id = "wikt-es-de"
+kind = "kaikki"
+path = "kaikki/eswiktionary.jsonl.gz"
+lang = "es"
+url = "https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Spanish Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "de", target_lang = "es" }
+
+[[source]]
+id = "wikt-es-to-de"
+kind = "kaikki"
+path = "kaikki/eswiktionary.jsonl.gz"
+lang = "es"
+url = "https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Spanish Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "es", target_lang = "de" }
+
+[[source]]
+id = "wikt-de-es"
+kind = "kaikki"
+path = "kaikki/dewiktionary.jsonl.gz"
+lang = "de"
+url = "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "German Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "es", target_lang = "de" }
+
+[[source]]
+id = "wikt-ru-to-de"
+kind = "kaikki"
+path = "kaikki/ruwiktionary.jsonl.gz"
+lang = "ru"
+url = "https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Russian Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "ru", target_lang = "de" }
+
+[[source]]
+id = "wikt-de-ru"
+kind = "kaikki"
+path = "kaikki/dewiktionary.jsonl.gz"
+lang = "de"
+url = "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "German Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "ru", target_lang = "de" }
+
+[[source]]
+id = "wikt-de-to-ru"
+kind = "kaikki"
+path = "kaikki/dewiktionary.jsonl.gz"
+lang = "de"
+url = "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "German Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "de", target_lang = "ru" }
+
+[[source]]
+id = "wikt-ru-de"
+kind = "kaikki"
+path = "kaikki/ruwiktionary.jsonl.gz"
+lang = "ru"
+url = "https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Russian Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "de", target_lang = "ru" }
+
+[[source]]
+id = "wikt-pl-to-de"
+kind = "kaikki"
+path = "kaikki/plwiktionary.jsonl.gz"
+lang = "pl"
+url = "https://kaikki.org/plwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Polish Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "pl", target_lang = "de" }
+
+[[source]]
+id = "wikt-de-pl"
+kind = "kaikki"
+path = "kaikki/dewiktionary.jsonl.gz"
+lang = "de"
+url = "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "German Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "pl", target_lang = "de" }
+
+[[source]]
+id = "wikt-de-to-pl"
+kind = "kaikki"
+path = "kaikki/dewiktionary.jsonl.gz"
+lang = "de"
+url = "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "German Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "translations", source_lang = "de", target_lang = "pl" }
+
+[[source]]
+id = "wikt-pl-de"
+kind = "kaikki"
+path = "kaikki/plwiktionary.jsonl.gz"
+lang = "pl"
+url = "https://kaikki.org/plwiktionary/raw-wiktextract-data.jsonl.gz"
+license_id = "CC-BY-SA-4.0"
+credit = "Polish Wiktionary via kaikki.org (wiktextract)"
+options = { mode = "foreign_entries", source_lang = "de", target_lang = "pl" }
